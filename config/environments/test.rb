@@ -65,3 +65,10 @@ Rails.application.configure do
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
 end
+
+# Use memory store for Sprockets cache to avoid Windows file rename locks
+Rails.application.configure do
+  config.assets.configure do |env|
+    env.cache = ActiveSupport::Cache::MemoryStore.new
+  end
+end
